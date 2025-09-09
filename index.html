@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiohead - Bem-vindo ao Universo</title>
+    <meta name="description" content="Explore a história e o legado da banda Radiohead, ícones do rock alternativo.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #D9D9D9;
+            color: #1C2526;
+            transition: all 0.3s ease;
+        }
+
+        /* Modo de alto contraste */
+        body.high-contrast {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+
+        body.high-contrast header,
+        body.high-contrast footer {
+            background-color: #333333;
+            color: #FFFFFF;
+        }
+
+        body.high-contrast nav {
+            background-color: #555555;
+        }
+
+        body.high-contrast .gallery figure {
+            background-color: #333333;
+        }
+
+        header {
+            background-color: #1C2526;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        nav {
+            background-color: #3A4F50;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 1rem;
+        }
+
+        nav ul li a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover, nav ul li a:focus {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            color: #1C2526;
+            margin-bottom: 1rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery figure {
+            background-color: #FFFFFF;
+            padding: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .gallery img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #1C2526;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Estilo do botão de acessibilidade */
+        .accessibility-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #3A4F50;
+            color: #FFFFFF;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 1000;
+        }
+
+        .accessibility-button:hover, .accessibility-button:focus {
+            background-color: #1C2526;
+            outline: 2px solid #FFFFFF;
+        }
+
+        .accessibility-menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            right: 20px;
+            background-color: #FFFFFF;
+            border: 1px solid #1C2526;
+            border-radius: 5px;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .accessibility-menu.show {
+            display: block;
+        }
+
+        .accessibility-menu button {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            background-color: #3A4F50;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .accessibility-menu button:hover, .accessibility-menu button:focus {
+            background-color: #1C2526;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul li {
+                display: block;
+                margin: 0.5rem 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .accessibility-button {
+                top: 10px;
+                right: 10px;
+                padding: 8px;
+            }
+
+            .accessibility-menu {
+                top: 50px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="accessibility-button" aria-label="Abrir menu de acessibilidade" onclick="toggleAccessibilityMenu()" tabindex="0">♿</button>
+    <div class="accessibility-menu" id="accessibilityMenu" role="dialog" aria-label="Menu de opções de acessibilidade">
+        <button onclick="toggleHighContrast()" aria-label="Alternar modo de alto contraste">Alto Contraste</button>
+        <button onclick="increaseFontSize()" aria-label="Aumentar tamanho da fonte">Aumentar Fonte</button>
+        <button onclick="decreaseFontSize()" aria-label="Diminuir tamanho da fonte">Diminuir Fonte</button>
+    </div>
+
+    <header role="banner">
+        <h1>Bem-vindo ao Universo</h1>
+        <p>Título Radiohead</p>
+        <p>A banda que redefiniu o rock alternativo e marcou o mundo com sua inovação.</p>
+        <p><strong>Conheça a lenda!</strong></p>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal">
+        <ul>
+            <li><a href="#historia" aria-label="Ir para a seção de história da banda">História</a></li>
+            <li><a href="#galeria" aria-label="Ir para a galeria de imagens">Galeria</a></li>
+        </ul>
+    </nav>
+
+    <main role="main">
+        <section id="historia" aria-labelledby="historia-titulo">
+            <h2 id="historia-titulo">A História do Radiohead</h2>
+            <p>O Radiohead é uma banda de rock alternativo britânica formada em Abingdon, Oxfordshire, em 1985. Fundada por Thom Yorke (vocalista e multi-instrumentista), Jonny Greenwood (guitarrista), Colin Greenwood (baixista), Ed O'Brien (guitarrista) e Phil Selway (baterista), a banda começou como um grupo de escola chamado On a Friday, mas alcançou fama mundial com o nome Radiohead. Seu álbum de estreia, <em>Pablo Honey</em> (1993), trouxe o hit "Creep", mas foi com <em>The Bends</em> (1995) e <em>OK Computer</em> (1997) que a banda se consolidou como uma força inovadora no rock.</p>
+            <p>A música do Radiohead é conhecida por sua experimentação sonora, letras introspectivas e temas que abordam alienação, tecnologia e existencialismo. Álbuns como <em>Kid A</em> (2000) e <em>In Rainbows</em> (2007) revolucionaram a indústria musical, com o último sendo lançado em um modelo pioneiro de "pague o quanto quiser". O Radiohead influenciou gerações de artistas e continua a evoluir, misturando rock, eletrônica e elementos orquestrais. Apesar de nunca terem se separado, a banda mantém um legado vivo com projetos paralelos e apresentações marcantes.</p>
+        </section>
+
+        <section id="galeria" aria-labelledby="galeria-titulo">
+            <h2 id="galeria-titulo">Galeria</h2>
+            <div class="gallery" role="region" aria-label="Galeria de imagens da banda Radiohead">
+                <figure>
+                    <img src="https://auniao.pb.gov.br/noticias/colunistas/gi-com-tonica/128-sobre-adolescencia-radiohead-e-pantufas/ok-computer.jpg/@@images/2a877780-40ec-4bd8-9be7-5fcc747955fc.jpeg" alt="Capa do álbum OK Computer do Radiohead, com uma arte abstrata em tons de azul e branco">
+                    <figcaption>Capa do álbum OK Computer</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://gerenciador.popload.com.br/wp-content/uploads/2024/10/311024_thomyorke.jpg" alt="Thom Yorke, vocalista do Radiohead, cantando no palco com um microfone">
+                    <figcaption>Thom Yorke no palco</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://photos.bandsintown.com/large/8659391.jpeg" alt="Radiohead se apresentando ao vivo em um show lotado com luzes coloridas">
+                    <figcaption>Show ao vivo do Radiohead</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://m.media-amazon.com/images/I/A1MwaIeBpwL._UF1000,1000_QL80_.jpg" alt="Capa do álbum In Rainbows do Radiohead, com um arco-íris estilizado sobre fundo preto">
+                    <figcaption>Capa do álbum In Rainbows</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2025 - Radiohead Fã-Site. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Alternar exibição do menu de acessibilidade
+        function toggleAccessibilityMenu() {
+            const menu = document.getElementById('accessibilityMenu');
+            menu.classList.toggle('show');
+        }
+
+        // Alternar modo de alto contraste
+        function toggleHighContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        // Aumentar tamanho da fonte
+        function increaseFontSize() {
+            const currentSize = parseFloat(window.getComputedStyle(document.body).fontSize);
+            document.body.style.fontSize = (currentSize + 2) + 'px';
+        }
+
+        // Diminuir tamanho da fonte
+        function decreaseFontSize() {
+            const currentSize = parseFloat(window.getComputedStyle(document.body).fontSize);
+            document.body.style.fontSize = (currentSize - 2) + 'px';
+        }
+
+        // Permitir ativação do botão de acessibilidade com Enter ou Espaço
+        document.querySelector('.accessibility-button').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                toggleAccessibilityMenu();
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
